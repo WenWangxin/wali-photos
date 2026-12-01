@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy Policy · Wali Photos</title>
+<link rel="icon" href="app_icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f2f2f7;--card:#ffffff;--text:#1c1c1e;--sub:#5b5b62;--line:rgba(60,60,67,.14);--blue:#0a6cff;--green:#1f9d4c;--greenbg:rgba(52,199,89,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--card:#1c1c1e;--text:#f2f2f7;--sub:#a1a1a8;--line:rgba(235,235,245,.14);--blue:#3d8bff;--green:#4cd47a;--greenbg:rgba(48,209,88,.16);color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+:lang(zh-Hant) body,body:lang(zh-Hant){font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;align-items:center;gap:12px;padding:8px 0 20px}
+header img{width:40px;height:40px;border-radius:10px;flex:none}
+header .name{font-weight:600;font-size:17px;flex:1;min-width:0}
+select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+nav{display:flex;gap:6px;background:var(--card);border-radius:12px;padding:4px;margin-bottom:28px;border:1px solid var(--line)}
+nav a{flex:1;text-align:center;padding:8px 10px;border-radius:9px;color:var(--sub);text-decoration:none;font-weight:500;font-size:15px}
+nav a[aria-current=page]{background:var(--blue);color:#fff}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.meta{color:var(--sub);font-size:14px;margin:0 0 20px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--greenbg);color:var(--green);font-weight:600;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+.lead{color:var(--sub);margin:0 0 20px}
+.card{background:var(--card);border-radius:16px;padding:6px 18px;border:1px solid var(--line)}
+.card section{padding:14px 0;border-bottom:1px solid var(--line)}
+.card section:last-child{border-bottom:0}
+h2{font-size:17px;margin:0 0 4px}
+.card p{margin:0 0 6px;color:var(--sub)}
+.card section p:last-child{margin-bottom:0}
+.contact{padding:18px}
+.contact p:first-child{color:var(--text)}
+.button{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:12px;margin:8px 12px 0 0}
+.addr{color:var(--sub);font-size:14px;display:inline-block;margin-top:8px}
+h2.group{font-size:22px;margin:36px 0 4px}
+h3.sub{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin:20px 4px 8px}
+.list{padding:0 18px}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.answer{padding:0 0 14px}
+a{color:var(--blue)}
+footer{margin-top:40px;color:var(--sub);font-size:13px;text-align:center}
+[data-lang]{display:none}
+html:not(.js) [data-lang]{display:block}
+html:not(.js) [data-lang]+[data-lang]{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+</style>
+<script>
+(function(){
+var codes=["zh", "zh_Hant", "en", "ja", "ko", "fr"], tags=["zh-Hans", "zh-Hant", "en", "ja", "ko", "fr"], root=document.documentElement;
+function pick(list){
+  for(var i=0;i<list.length;i++){
+    var p=String(list[i]||'').replace(/_/g,'-').toLowerCase().split('-');
+    if(p[0]==='zh'){
+      var hant=p.indexOf('hant')>0||p.some(function(x){return x==='tw'||x==='hk'||x==='mo'});
+      if(p.indexOf('hans')>0) hant=false;
+      return hant?'zh_Hant':'zh';
+    }
+    if(codes.indexOf(p[0])>=0) return p[0];
+  }
+  return 'en';
+}
+var q=new URLSearchParams(location.search).get('lang'), saved=null;
+try{saved=localStorage.getItem('lang')}catch(e){}
+var lang=codes.indexOf(q)>=0?q:(codes.indexOf(saved)>=0?saved:pick(navigator.languages||[navigator.language]));
+function show(l){
+  lang=l; root.classList.add('js'); root.lang=tags[codes.indexOf(l)];
+  document.querySelectorAll('[data-lang]').forEach(function(el){el.style.display=el.getAttribute('data-lang')===l?'block':'none'});
+  var t=document.querySelector('[data-lang="'+l+'"] h1'); if(t) document.title=t.getAttribute('data-title');
+  var s=document.getElementById('lang'); s.value=l;
+  s.setAttribute('aria-label',s.options[s.selectedIndex].getAttribute('data-label'));
+  document.querySelectorAll('nav a').forEach(function(a){a.textContent=a.getAttribute('data-'+l)});
+  document.querySelector('header .name').textContent=document.querySelector('header .name').getAttribute('data-'+l);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  show(lang);
+  document.getElementById('lang').addEventListener('change',function(){
+    try{localStorage.setItem('lang',this.value)}catch(e){}
+    show(this.value);
+  });
+});
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<header><img src="app_icon.svg" alt=""><span class="name" data-zh="Wali 相册" data-zh_Hant="Wali 相簿" data-en="Wali Photos" data-ja="Wali Photos" data-ko="Wali Photos" data-fr="Wali Photos">Wali Photos</span>
+<select id="lang" aria-label="Language"><option value="zh" data-label="语言">简体中文</option><option value="zh_Hant" data-label="語言">繁體中文</option><option value="en" data-label="Language">English</option><option value="ja" data-label="言語">日本語</option><option value="ko" data-label="언어">한국어</option><option value="fr" data-label="Langue">Français</option></select></header>
+<nav><a href="privacy.html" aria-current="page" data-zh="隐私政策" data-zh_Hant="隱私權政策" data-en="Privacy Policy" data-ja="プライバシーポリシー" data-ko="개인정보 처리방침" data-fr="Politique de confidentialité">Privacy Policy</a><a href="support.html" data-zh="技术支持" data-zh_Hant="技術支援" data-en="Support" data-ja="サポート" data-ko="지원" data-fr="Assistance">Support</a></nav>
+<main><div data-lang="zh" lang="zh-Hans"><h1 data-title="隐私政策 · Wali 相册">隐私政策</h1><p class="meta">生效日期：2026-12-01 · 开发者：Wangxin Wen</p><p class="badge"><span aria-hidden="true">✓</span>不收集任何数据</p><p class="lead">Wali 相册 把 iPhone 照片备份到你自己的存储盘，并能恢复到「照片」。本页说明它会用到哪些信息，内容与 App 内「设置 › 隐私政策」相同。</p><div class="card"><section><h2>照片</h2><p>照片权限只用于备份你选择的项目、在你确认后删除，以及恢复时写回「照片」。文件只在手机和你选的存储盘之间传输，开发者收不到也看不到。</p></section><section><h2>存储盘</h2><p>盘上会保存原件、缩略图和备份清单（含文件名、拍摄时间和位置、所属相册、照片标识、设备名称和机型）。这些内容没有加密，拿到盘的人可以查看，请妥善保管。</p></section><section><h2>手机</h2><p>手机上只保存设置、用过的盘的编号和位置授权、照片原件是否在 iCloud 的检查结果、一个随机生成的设备编号、已用的免费数量和临时缓存。编号和数量存在钥匙串里，卸载后可能仍会保留。</p></section><section><h2>联网</h2><p>Wali 没有服务器，没有广告、统计或第三方崩溃上报。只在以下情况经由 Apple 的系统服务联网：查看照片信息时，把拍摄位置的坐标交给系统地图服务，用来显示地图和地名；浏览或备份仅存于 iCloud 的照片时，由系统取回缩略图或原件；购买、恢复购买或显示价格时，由系统连接 App Store。</p></section><section><h2>购买</h2><p>购买由 App Store 处理，价格和购买状态由系统提供，付款信息不会经过 Wali。</p></section><section><h2>诊断信息</h2><p>只有你主动导出并分享时才会离开手机，内容是版本、机型、系统、设置、计数、速度、状态和出错提示。</p></section><section><h2>删除数据</h2><p>盘上的备份由你保管，可以在 App 里删除，也可以在电脑上删除「Wali Photos」文件夹。删除 App 会清除手机上的数据，钥匙串里的设备编号和已用的免费数量除外。在 iOS「设置」里可以随时收回照片权限。</p></section><section><h2>变更</h2><p>政策有变时会更新本页和 App 内的说明，并修改生效日期。</p></section><section><h2>联系</h2><p><a href="mailto:warren005cc@gmail.com">warren005cc@gmail.com</a></p></section></div></div><div data-lang="zh_Hant" lang="zh-Hant"><h1 data-title="隱私權政策 · Wali 相簿">隱私權政策</h1><p class="meta">生效日期：2026-12-01 · 開發者：Wangxin Wen</p><p class="badge"><span aria-hidden="true">✓</span>不收集任何資料</p><p class="lead">Wali 相簿 把 iPhone 照片備份到你自己的儲存裝置，並能回復到「照片」。本頁說明它會用到哪些資訊，內容與 App 內「設定 › 隱私權政策」相同。</p><div class="card"><section><h2>照片</h2><p>照片權限只用來備份你選擇的項目、在你確認後刪除，以及回復時寫回「照片」。檔案只在手機和你選的儲存裝置之間傳輸，開發者收不到也看不到。</p></section><section><h2>儲存裝置</h2><p>裝置上會存放原始檔、縮圖和備份清單（含檔名、拍攝時間和位置、所屬相簿、照片識別碼、裝置名稱和機型）。這些內容沒有加密，拿到裝置的人可以查看，請妥善保管。</p></section><section><h2>手機</h2><p>手機上只存放設定、用過的裝置編號和位置授權、原始檔是否在 iCloud 的檢查結果、一個隨機產生的裝置編號、已用的免費數量和暫存快取。編號和數量存在鑰匙圈裡，刪除 App 後可能仍會保留。</p></section><section><h2>連網</h2><p>Wali 沒有伺服器，沒有廣告、分析或第三方當機回報。只在以下情況透過 Apple 的系統服務連網：查看照片資訊時，把拍攝位置的座標交給系統地圖服務，用來顯示地圖和地名；瀏覽或備份只存在 iCloud 的照片時，由系統取回縮圖或原始檔；購買、回復購買或顯示價格時，由系統連接 App Store。</p></section><section><h2>購買</h2><p>購買由 App Store 處理，價格和購買狀態由系統提供，付款資訊不會經過 Wali。</p></section><section><h2>診斷資訊</h2><p>只有你主動匯出並分享時才會離開手機，內容是版本、機型、系統、設定、計數、速度、狀態和錯誤提示。</p></section><section><h2>刪除資料</h2><p>裝置上的備份由你保管，可以在 App 裡刪除，也可以在電腦上刪除「Wali Photos」資料夾。刪除 App 會清除手機上的資料，鑰匙圈裡的裝置編號和已用的免費數量除外。在 iOS「設定」裡可以隨時收回照片權限。</p></section><section><h2>變更</h2><p>政策有變時會更新本頁和 App 內的說明，並修改生效日期。</p></section><section><h2>聯絡</h2><p><a href="mailto:warren005cc@gmail.com">warren005cc@gmail.com</a></p></section></div></div><div data-lang="en" lang="en"><h1 data-title="Privacy Policy · Wali Photos">Privacy Policy</h1><p class="meta">Effective date: 2026-12-01 · Developer: Wangxin Wen</p><p class="badge"><span aria-hidden="true">✓</span>No data collected</p><p class="lead">Wali Photos backs up your iPhone photos to your own drive and restores them to Photos. This page explains what information it uses. It matches Settings › Privacy Policy in the app.</p><div class="card"><section><h2>Photos</h2><p>Photo access is used only to back up the items you choose, delete them when you confirm, and restore them to Photos. Files move only between your phone and the drive you choose. The developer never receives or sees them.</p></section><section><h2>Your drive</h2><p>The drive stores originals, thumbnails and a backup list with file names, dates, locations, albums, photo identifiers, and the device name and model. This content is not encrypted, so anyone with the drive can view it. Keep it safe.</p></section><section><h2>Your phone</h2><p>Your phone stores only settings, the IDs of drives you&#x27;ve used and permission to open them, which originals were found in iCloud, a randomly generated device ID, the free items used and temporary cache. The ID and count are kept in the keychain and may remain after you delete the app.</p></section><section><h2>Network</h2><p>Wali has no servers, ads, analytics or third-party crash reporting. It goes online only through Apple system services: photo info sends a photo&#x27;s coordinates to the system map service to show a map and place name, and the system downloads thumbnails or originals of photos stored only in iCloud when you browse or back them up, and the system contacts the App Store to purchase, restore a purchase or show the price.</p></section><section><h2>Purchases</h2><p>Purchases are handled by the App Store. The system provides the price and purchase status, and payment details never pass through Wali.</p></section><section><h2>Diagnostics</h2><p>Diagnostics leave your phone only when you export and share them. They contain the version, iPhone model, system, settings, counts, speeds, status and error messages.</p></section><section><h2>Deleting data</h2><p>Backups on your drive are yours. Delete them in the app, or delete the “Wali Photos” folder on a computer. Deleting the app removes its data from your iPhone, except the device ID and free-use count kept in the Keychain. You can revoke photo access anytime in iOS Settings.</p></section><section><h2>Changes</h2><p>If this policy changes, we&#x27;ll update this page and the in-app text, and change the effective date.</p></section><section><h2>Contact</h2><p><a href="mailto:warren005cc@gmail.com">warren005cc@gmail.com</a></p></section></div></div><div data-lang="ja" lang="ja"><h1 data-title="プライバシーポリシー · Wali Photos">プライバシーポリシー</h1><p class="meta">施行日：2026-12-01 · 開発者：Wangxin Wen</p><p class="badge"><span aria-hidden="true">✓</span>データは収集されません</p><p class="lead">Wali Photos は iPhone の写真をお使いのドライブにバックアップし、「写真」に復元するアプリです。このページでは、アプリが使う情報について説明します。内容はアプリの「設定 › プライバシーポリシー」と同じです。</p><div class="card"><section><h2>写真</h2><p>写真へのアクセスは、選んだ項目のバックアップ、確認後の削除、「写真」への復元にのみ使います。ファイルは iPhone と選んだドライブの間でのみやり取りされ、開発者が受け取ったり見たりすることはありません。</p></section><section><h2>ドライブ</h2><p>ドライブには、オリジナル、サムネール、バックアップ一覧（ファイル名、日時、位置情報、アルバム、写真の識別子、デバイス名と機種）が保存されます。暗号化されていないため、ドライブを手にした人は誰でも見られます。大切に保管してください。</p></section><section><h2>iPhone</h2><p>iPhone に保存されるのは、設定、使ったドライブの識別子と開く許可、iCloud にあるオリジナルの確認結果、ランダムに生成したデバイス識別子、使った無料件数、一時キャッシュだけです。識別子と件数はキーチェーンに保存され、アプリを削除しても残ることがあります。</p></section><section><h2>ネットワーク</h2><p>Wali にはサーバー、広告、分析、他社のクラッシュレポートはありません。通信は Apple のシステムサービス経由のみです。写真の情報を表示するときは、地図と地名を表示するために撮影場所の座標をシステムのマップサービスに送ります。iCloud にだけある写真を表示またはバックアップするときは、システムがサムネールやオリジナルをダウンロードします。購入、購入の復元、価格の表示では、システムが App Store に接続します。</p></section><section><h2>購入</h2><p>購入は App Store が処理します。価格と購入状況はシステムが提供し、支払い情報が Wali を通ることはありません。</p></section><section><h2>診断情報</h2><p>診断情報は、あなたが書き出して共有したときにだけ iPhone の外に出ます。内容はバージョン、iPhone の機種、システム、設定、件数、速度、状態、エラーメッセージです。</p></section><section><h2>データの削除</h2><p>ドライブ上のバックアップはお客様が管理します。アプリ内で削除するか、コンピュータで「Wali Photos」フォルダを削除してください。アプリを削除すると iPhone 上のデータも消えますが、キーチェーンに保存されたデバイス ID と無料枠の使用数は残ります。写真へのアクセスは iOS の「設定」でいつでも取り消せます。</p></section><section><h2>変更</h2><p>ポリシーを変更する場合は、このページとアプリ内の説明を更新し、施行日を改めます。</p></section><section><h2>お問い合わせ</h2><p><a href="mailto:warren005cc@gmail.com">warren005cc@gmail.com</a></p></section></div></div><div data-lang="ko" lang="ko"><h1 data-title="개인정보 처리방침 · Wali Photos">개인정보 처리방침</h1><p class="meta">시행일: 2026-12-01 · 개발자: Wangxin Wen</p><p class="badge"><span aria-hidden="true">✓</span>수집하는 데이터 없음</p><p class="lead">Wali Photos는 iPhone 사진을 사용자의 드라이브에 백업하고 사진 앱으로 복원하는 앱입니다. 이 페이지는 앱이 사용하는 정보를 설명하며, 앱의 설정 › 개인정보 처리방침과 내용이 같습니다.</p><div class="card"><section><h2>사진</h2><p>사진 접근 권한은 선택한 항목을 백업하고, 확인 후 삭제하고, 사진 앱으로 복원하는 데만 사용합니다. 파일은 iPhone과 선택한 드라이브 사이에서만 이동하며, 개발자는 받거나 볼 수 없습니다.</p></section><section><h2>드라이브</h2><p>드라이브에는 원본, 썸네일, 백업 목록(파일 이름, 날짜, 위치, 앨범, 사진 식별자, 기기 이름과 모델)이 저장됩니다. 암호화되지 않으므로 드라이브를 가진 사람은 누구나 볼 수 있습니다. 안전하게 보관하세요.</p></section><section><h2>iPhone</h2><p>iPhone에는 설정, 사용한 드라이브의 ID와 열기 권한, iCloud에 있는 원본 확인 결과, 무작위로 만든 기기 ID, 사용한 무료 항목 수, 임시 캐시만 저장됩니다. ID와 항목 수는 키체인에 저장되어 앱을 삭제한 후에도 남을 수 있습니다.</p></section><section><h2>네트워크</h2><p>Wali에는 서버, 광고, 분석, 타사 충돌 보고가 없습니다. Apple 시스템 서비스를 통해서만 인터넷에 연결합니다. 사진 정보를 볼 때 지도와 장소 이름을 표시하기 위해 촬영 위치 좌표를 시스템 지도 서비스에 보내고, iCloud에만 있는 사진을 보거나 백업할 때 시스템이 썸네일이나 원본을 다운로드하며, 구입, 구입 복원, 가격 표시를 위해 시스템이 App Store에 연결합니다.</p></section><section><h2>구입</h2><p>구입은 App Store가 처리합니다. 가격과 구입 상태는 시스템이 제공하며, 결제 정보는 Wali를 거치지 않습니다.</p></section><section><h2>진단 정보</h2><p>진단 정보는 직접 내보내 공유할 때만 iPhone 밖으로 나갑니다. 버전, iPhone 모델, 시스템, 설정, 개수, 속도, 상태, 오류 메시지가 포함됩니다.</p></section><section><h2>데이터 삭제</h2><p>드라이브의 백업은 사용자가 직접 보관합니다. 앱에서 삭제하거나 컴퓨터에서 ‘Wali Photos’ 폴더를 삭제하세요. 앱을 삭제하면 iPhone의 데이터도 지워지지만, 키체인에 저장된 기기 ID와 무료 사용 횟수는 남습니다. 사진 접근 권한은 iOS 설정에서 언제든지 철회할 수 있습니다.</p></section><section><h2>변경</h2><p>방침이 바뀌면 이 페이지와 앱 안의 설명을 업데이트하고 시행일을 수정합니다.</p></section><section><h2>문의</h2><p><a href="mailto:warren005cc@gmail.com">warren005cc@gmail.com</a></p></section></div></div><div data-lang="fr" lang="fr"><h1 data-title="Politique de confidentialité · Wali Photos">Politique de confidentialité</h1><p class="meta">Date d’entrée en vigueur : 2026-12-01 · Développeur : Wangxin Wen</p><p class="badge"><span aria-hidden="true">✓</span>Aucune donnée collectée</p><p class="lead">Wali Photos sauvegarde les photos de votre iPhone sur votre propre disque et les restaure dans Photos. Cette page explique quelles informations l’app utilise. Elle reprend Réglages › Politique de confidentialité dans l’app.</p><div class="card"><section><h2>Photos</h2><p>L’accès aux photos sert uniquement à sauvegarder les éléments choisis, à les supprimer après votre confirmation et à les restaurer dans Photos. Les fichiers ne transitent qu’entre votre iPhone et le disque choisi. Le développeur ne les reçoit ni ne les voit jamais.</p></section><section><h2>Votre disque</h2><p>Le disque contient les originaux, des vignettes et une liste de sauvegarde avec les noms de fichiers, dates, lieux, albums, identifiants de photos, ainsi que le nom et le modèle de l’appareil. Ce contenu n’est pas chiffré : toute personne ayant le disque peut le consulter. Conservez-le en lieu sûr.</p></section><section><h2>Votre iPhone</h2><p>Votre iPhone ne stocke que les réglages, les identifiants des disques utilisés et l’autorisation de les ouvrir, les originaux trouvés dans iCloud, un identifiant d’appareil aléatoire, le nombre d’éléments gratuits utilisés et un cache temporaire. L’identifiant et le compteur sont conservés dans le trousseau et peuvent subsister après la suppression de l’app.</p></section><section><h2>Réseau</h2><p>Wali n’a ni serveur, ni publicité, ni statistiques, ni rapport de plantage tiers. Il ne se connecte qu’au travers des services système d’Apple : l’affichage des infos d’une photo envoie ses coordonnées au service de cartes du système pour afficher une carte et un nom de lieu ; le système télécharge les vignettes ou originaux des photos stockées uniquement dans iCloud quand vous les consultez ou les sauvegardez ; et le système contacte l’App Store pour acheter, restaurer un achat ou afficher le prix.</p></section><section><h2>Achats</h2><p>Les achats sont gérés par l’App Store. Le système fournit le prix et l’état de l’achat, et les informations de paiement ne passent jamais par Wali.</p></section><section><h2>Diagnostics</h2><p>Les diagnostics ne quittent votre iPhone que si vous les exportez et les partagez. Ils contiennent la version, le modèle d’iPhone, le système, les réglages, des compteurs, des vitesses, des états et des messages d’erreur.</p></section><section><h2>Supprimer les données</h2><p>Les sauvegardes sur votre disque vous appartiennent. Supprimez-les dans l’app, ou supprimez le dossier « Wali Photos » sur un ordinateur. Supprimer l’app efface ses données de l’iPhone, sauf l’identifiant de l’appareil et le nombre de sauvegardes gratuites utilisées, conservés dans le trousseau. Vous pouvez retirer l’accès aux photos à tout moment dans les Réglages d’iOS.</p></section><section><h2>Modifications</h2><p>En cas de modification, nous mettrons à jour cette page et le texte dans l’app, ainsi que la date d’entrée en vigueur.</p></section><section><h2>Contact</h2><p><a href="mailto:warren005cc@gmail.com">warren005cc@gmail.com</a></p></section></div></div></main>
+<footer>© 2026 Wangxin Wen</footer>
+</div>
+</body>
+</html>
